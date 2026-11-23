@@ -142,6 +142,16 @@
   .checklist li{padding:9px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:var(--surface);display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
   .checklist .box{flex:none;width:20px;height:20px;border:2px solid var(--ink2);border-radius:5px;margin-top:2px}
   .checklist .box.on{background:var(--teal);border-color:var(--teal);color:#fff;text-align:center;font-size:.8rem;line-height:16px;font-weight:700}
+  .video-embed{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:16px 0 10px}
+  .video-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+  .video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;font:inherit}
+  .video-facade:hover{background:#1b1b1b}
+  .video-facade:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+  .video-play{width:68px;height:48px;border-radius:12px;background:#f03;display:flex;align-items:center;justify-content:center;flex:none}
+  .video-play::after{content:"";border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff;margin-left:3px}
+  .video-facade .vt{font-weight:700;font-size:1.05rem;line-height:1.35;max-width:34rem}
+  .video-facade .vs{font-size:.88rem;color:#d6d6d6;max-width:34rem;line-height:1.45}
+  pre.transcript{max-height:640px;overflow-y:auto;font-size:.84rem;line-height:1.6}
   footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;color:var(--ink2);font-size:.88rem}
   @media(max-width:640px){ table{font-size:.84rem} th,td{padding:7px 8px} td.num,th.num{white-space:normal} }
   .note{font-size:.9rem;color:var(--ink2)}
@@ -370,7 +380,7 @@
     <div class="step"><h3>Prompt 2 — refining it into a model</h3><p>A second prompt clarified that the group has no class notes and that the assignment is to demonstrate AI's capability to create a model. The topics were filled in to fit a calligraphy pen — capillary action, Laplace pressure, viscous flow in the nib slit, the Washburn equation, and Reynolds number — and the Muse model was built with sliders and a drive-mode toggle (quoted verbatim below).</p></div>
     <div class="step"><h3>Muse builds the page and calculator</h3><p>From those two prompts, Muse built this page: the live nib-flow calculator, the physics explanation, and the hand-verified benchmark cases (2,819 Pa capillary suction vs 98 Pa gravity; Q = 3.17 µL/s at Re = 0.79; the flex case at 4×, not 8×). Later iterations made the example line more prominent and fixed a canvas bug in the visualisations.</p></div>
     <div class="step"><h3>Claude as the second model</h3><p>Claude was then used as the second AI model: it independently produced its own standalone nib model (<em>nib-model.html</em>). See “How Claude was used” below for what it added and what was kept or not kept.</p></div>
-    <div class="step"><h3>Merge, check, and publish</h3><p>The group asked Muse to merge Claude's technical details into the original page — keeping this page's look and toggles — and the merged result was checked against the benchmark key in the Benchmarks section. Still to do: record the presentation, upload it to YouTube and link it in the Video section, then paste the auto-generated transcript verbatim into the Transcript section.</p></div>
+    <div class="step"><h3>Merge, check, and publish</h3><p>The group asked Muse to merge Claude's technical details into the original page — keeping this page's look and toggles — and the merged result was checked against the benchmark key in the Benchmarks section. Julia recorded the presentation and uploaded it to YouTube — it is embedded in the Video section below — and its auto-generated transcript is pasted verbatim, with timestamps, into the Transcript section.</p></div>
   </div>
 
   <details open>
@@ -447,11 +457,15 @@ After generating a plan from one model, have a different AI model critique and s
 <!-- ============ VIDEO ============ -->
 <section id="video">
   <h2>Presentation video</h2>
-  <div class="placeholder">
-    <p class="big">Video not recorded yet</p>
-    <p>When the final presentation is uploaded to YouTube, replace this box with the video link (and an embed). The presentation follows the group's homework format: every diagram, term, and variable explained in words — what a nib is, why capillary beats gravity, the derivation in words, the three benchmark cases, what each AI got right and wrong, and what we learned.</p>
-    <p><strong>Before recording the final take:</strong> record a practice take, get its transcript, and paste the practice transcript <em>and</em> the AI critique into the YouTube comments section, as the assignment requires.</p>
+  <p class="sec-intro"><strong>“Calligraphy Pen - Fluid Mechanics AI Project Walkthrough”</strong> — presented by Julia Whitman · 12:18. Watch it here, or <a href="https://www.youtube.com/watch?v=tkOO3zx43S8" target="_blank" rel="noopener">open it on YouTube</a>. Its verbatim auto-generated transcript is in the <a href="#transcript">Transcript section</a> below.</p>
+  <div class="video-embed" id="video-embed">
+    <button type="button" class="video-facade" id="video-play" aria-label="Play the presentation video: Calligraphy Pen - Fluid Mechanics AI Project Walkthrough">
+      <span class="video-play" aria-hidden="true"></span>
+      <span class="vt">Calligraphy Pen - Fluid Mechanics AI Project Walkthrough</span>
+      <span class="vs">Tap to load and play the video here (12:18, presented by Julia Whitman). If your browser still blocks the embedded player, use the “open it on YouTube” link above — it is the same video.</span>
+    </button>
   </div>
+  <p class="note">The walkthrough follows the live demo on this page: what a nib is, why capillary pressure beats gravity, the slit-flow and Reynolds-number equations explained in words, the demo presets, the side slit view and Washburn graph, the finite-width correction, why flex gives 4× not 8×, vacuum lock, the stated assumptions, and the benchmark cases both AI models were checked against.</p>
   <details>
     <summary>The critique prompt to use for the practice take</summary>
     <div class="body">
@@ -476,11 +490,241 @@ Below is the transcript of our practice recording. Give a detailed critique: Is 
 <!-- ============ TRANSCRIPT ============ -->
 <section id="transcript">
   <h2>Verbatim presentation transcript</h2>
-  <p class="sec-intro">Requirement: the YouTube auto-generated transcript of the final presentation, viewable on this page, <strong>verbatim</strong> — pasted exactly as YouTube generates it, not cleaned up or paraphrased.</p>
-  <div class="placeholder">
-    <p class="big">Transcript appears here after upload</p>
-    <p>Once the video is on YouTube and auto-captions are ready: open the video → “…” → Open transcript → copy all of it → paste it into this section exactly as generated, timestamps and all. Until then this box marks the spot so the requirement isn't forgotten.</p>
-  </div>
+  <p class="sec-intro">The YouTube auto-generated transcript of the presentation video above — <strong>verbatim</strong>, exactly as YouTube generated it, with timestamps, not cleaned up, corrected, or paraphrased. 230 cues, 1,568 words. <button type="button" class="btn" id="copy-transcript">Copy transcript</button><span class="copied" id="copied-transcript"></span></p>
+  <pre class="transcript" id="transcript-text">Calligraphy Pen - Fluid Mechanics AI Project Walkthrough
+YouTube: https://youtu.be/tkOO3zx43S8
+Verbatim YouTube auto-generated transcript (English)
+
+[00:00:03,520] Look at a line of the pointed
+[00:00:05,920] calligraphy pen. The upstrokes are hair
+[00:00:09,120] lines. The downstrokes are thick dark
+[00:00:11,040] bands. Same pen, same ink, same hand. So
+[00:00:14,240] where does the difference come from?
+[00:00:16,080] This project answers that with fluid
+[00:00:18,400] mechanics and it tests something else at
+[00:00:20,640] the same time. Can two different AI
+[00:00:22,640] models build a nib flow calculator that
+[00:00:24,560] is actually correct, not just plausible?
+[00:00:26,880] I'm going to walk you through this live
+[00:00:28,720] model. the physics inside the test cases
+[00:00:32,000] it was graded against and how the models
+[00:00:34,559] work was combined.
+[00:00:38,559] We'll go through a quick overview of our
+[00:00:41,280] site. So we have a demo of our pen
+[00:00:45,840] writing which this will be live updated
+[00:00:49,039] based on the different inputs that you
+[00:00:53,920] acquire that's done live in the website.
+[00:00:57,520] And then as we continue down, we'll go
+[00:00:59,520] into more of the physics behind our
+[00:01:02,800] project and also
+[00:01:05,600] looking at how this was made, which
+[00:01:07,920] prompts we used, how we combined all of
+[00:01:10,000] our um prompts from different AI sources
+[00:01:14,080] to get this completed
+[00:01:16,640] project.
+[00:01:21,920] So, first we'll start with looking at
+[00:01:24,479] our nib. A nib is a thin metal point
+[00:01:28,159] split down the middle by a narrow slit.
+[00:01:30,240] The ink is stored behind it and it
+[00:01:32,560] travels through the feed and runs down
+[00:01:35,520] that slit to the tip of the pen. And
+[00:01:38,560] then three dimensions that dictate how
+[00:01:42,640] this works. The gap between the two
+[00:01:44,880] halves of the slit which we'll call H
+[00:01:47,280] here. Um and this is usually about 30
+[00:01:50,560] micrometers at rest.
+[00:01:52,960] And um this is a really thin
+[00:01:56,880] um slit. And then the slit is about 2 mm
+[00:02:03,360] wide and 2 mm long. [clears throat] And
+[00:02:06,000] then when you press into a downstroke,
+[00:02:07,920] the two halves flex apart and h
+[00:02:11,200] increases. And that one moving dimension
+[00:02:14,080] is what makes the lines thick or thin.
+[00:02:16,239] And the rest is of this walkthrough is
+[00:02:20,080] about proving by how much.
+[00:02:23,680] So first we'll go through a little bit
+[00:02:26,080] of the physics behind this. So you'd
+[00:02:30,000] usually think that gravity is the main
+[00:02:31,840] thing that's pushing the ink out of this
+[00:02:33,599] pen. But in this case, the
+[00:02:38,000] most um used force is actually the
+[00:02:40,879] surface tension that is going to pull
+[00:02:43,280] ink down into this narrow gap. And this
+[00:02:46,239] pool is also called capillary pressure.
+[00:02:49,760] Um and the Young's law equation gives it
+[00:02:54,400] as 2 times the surface tension times the
+[00:02:57,840] coine of the contact angle divided by
+[00:03:00,640] the gap height which we can see
+[00:03:05,440] down a little bit further when we're
+[00:03:07,519] looking at
+[00:03:09,920] more of our physics and course content.
+[00:03:14,400] So looking a little bit closer at this
+[00:03:16,560] equation, our value for gamma is how
+[00:03:20,560] strongly the ink surface pulls. And then
+[00:03:24,239] theta is the contact angle between the
+[00:03:26,239] nib and the surface that it's writing
+[00:03:29,040] on.
+[00:03:30,560] And then
+[00:03:32,319] a small angle means [clears throat] that
+[00:03:34,640] it spreads and wets well on the paper.
+[00:03:37,760] And then when you're near a 90° angle
+[00:03:41,519] with the paper cosine is going to
+[00:03:44,720] approximate zero. And then the next
+[00:03:46,560] thing that we look at past this is the
+[00:03:51,519] the flow between the two plates which is
+[00:03:54,239] seen in our second equation here. And so
+[00:03:58,000] once the pressure pushes, we need to
+[00:04:00,879] determine how much flow is going to be
+[00:04:04,319] coming out from the tip of our pen. And
+[00:04:08,000] so we'll use this parallel plate form of
+[00:04:11,439] um the equation
+[00:04:13,519] below. And so this will get width times
+[00:04:18,560] the slit height of the slit cubed times
+[00:04:22,960] the change in pressure divided by 12 *
+[00:04:26,800] our viscosity time the slit length.
+[00:04:32,960] And what this tells us is that the flow
+[00:04:35,759] is extremely dependent on the
+[00:04:41,840] height term in this equation. And so
+[00:04:45,600] whatever the gap is in our pen, the flow
+[00:04:49,120] will be really dependent on that value.
+[00:04:53,440] This means that if the slit is open just
+[00:04:55,680] a a little bit more that it will
+[00:04:58,560] increase the flow rate by a lot. And
+[00:05:01,199] then another piece that's important is
+[00:05:03,680] this equation for flow rate is only
+[00:05:05,919] going to work when the flow is smooth in
+[00:05:08,320] laminer. And so if there's any
+[00:05:10,080] turbulence happening in the flow, well,
+[00:05:13,360] it won't still hold. And that is what
+[00:05:16,400] the next equation looking at the
+[00:05:18,560] Reynolds number is. And so we know that
+[00:05:25,039] um normal writing gives a real number of
+[00:05:27,680] about
+[00:05:30,560] 79 which is below the roughly 1,000
+[00:05:35,199] where laminer flow breaks down. So now
+[00:05:38,320] we'll go back up and look at our demo.
+[00:05:43,840] And so
+[00:05:46,639] we can start from whatever our original
+[00:05:49,919] preset is. And then we can see that as
+[00:05:52,400] we change the this is our original
+[00:05:56,080] thickness. And then if we increase the
+[00:05:58,639] gap height, we can see that this really
+[00:06:02,240] um strongly affects the thickness of the
+[00:06:05,199] line.
+[00:06:06,800] We can also look at the changes in
+[00:06:09,120] contact angle which we talked about
+[00:06:11,120] before that the lower the contact angle
+[00:06:13,759] the better what ability that happens.
+[00:06:16,080] And so as we increase this contact angle
+[00:06:19,759] we'll we'll bring down our
+[00:06:23,680] slit gap a little bit.
+[00:06:29,199] Um, as you as we increase our contact
+[00:06:33,919] angle, you can see that the thickness of
+[00:06:36,800] the line will will decrease and then as
+[00:06:39,199] we go closer to zero, which would be
+[00:06:42,160] parallel with our surface that we're
+[00:06:44,800] riding on, it would be a lot thicker.
+[00:06:47,414] [clears throat]
+[00:06:48,560] And so, basically, our website allows
+[00:06:51,120] you to change a lot of these parameters.
+[00:06:55,360] Change your driving pressure. Change the
+[00:06:59,280] density of the fluid that's flowing
+[00:07:01,599] through your pen. Change your contact
+[00:07:03,840] angle, your surface tension, the
+[00:07:06,960] viscosity of the fluid that you're
+[00:07:11,840] writing with, and then also slit length,
+[00:07:14,720] slit width, and really [clears throat]
+[00:07:17,039] importantly the slit gap height. And
+[00:07:19,759] this will allow you to determine what
+[00:07:22,720] the writing will look like. And then
+[00:07:25,360] following this, we also have a couple
+[00:07:27,680] demos that show some things that our um
+[00:07:33,680] variations and parameters can't. And so
+[00:07:36,880] the side view shows that the ink enters
+[00:07:40,319] from the feed on the left and then
+[00:07:42,319] advances towards the tip. The arrow
+[00:07:44,960] inside
+[00:07:46,560] um [clears throat]
+[00:07:47,759] shows the velocity profile of the ink
+[00:07:54,000] which is very similar from pipe flow as
+[00:07:57,199] the velocity in the center of the pipe
+[00:07:59,280] is a lot higher than that at the
+[00:08:01,680] boundaries because there is a no slip
+[00:08:03,919] boundary condition which occurs at these
+[00:08:05,919] points. And then this second plot shows
+[00:08:08,800] the washboard curves. And basically what
+[00:08:12,000] this is showing us is that the ink does
+[00:08:14,720] not flow at a steady rate. It um has a
+[00:08:19,199] strong acceleration at the start and
+[00:08:21,840] then it'll slowly um plateau as seen
+[00:08:25,599] here. And then moving down back to our
+[00:08:30,160] physics concepts, we can also see this
+[00:08:33,039] Washburn filling um equation modeled
+[00:08:37,039] out. And so this is what that graph is
+[00:08:40,560] modeling. And then finally, by comparing
+[00:08:44,000] two different AI models against each
+[00:08:46,640] other, we were able to get a flow rate
+[00:08:48,880] correction. And this correction is built
+[00:08:52,320] on the idea that um the initial model is
+[00:08:57,920] only correct for an infinitely spanning
+[00:09:01,440] um parallel plate. And so to correct
+[00:09:04,240] this for our thin um thin parallel slit,
+[00:09:10,240] we have to um multiply by the factor to
+[00:09:16,399] correct this in our model. Next we can
+[00:09:20,399] look at why the flex gives um four times
+[00:09:25,200] the value instead of eight times. And
+[00:09:28,640] the reason for this is because the
+[00:09:31,360] change in pressure is proportional to 1
+[00:09:34,800] over the height. And so instead of um
+[00:09:38,560] giving a 2 to the3 value, it'll give a
+[00:09:44,240] 2^ 2.
+[00:09:48,080] And then next we did a little overview
+[00:09:50,560] of vacuum lock which is why a pen will
+[00:09:53,200] stop writing even though all of the ink
+[00:09:55,920] cartridge is full. And so this block is
+[00:09:59,360] caused by um the capillary action being
+[00:10:04,959] canceled out by a change in pressure
+[00:10:07,040] that's creating a vacuum and stopping
+[00:10:08,800] any flow from progressing. And then next
+[00:10:11,360] just a few assumptions that were made in
+[00:10:14,079] this process. The ink is assumed to be a
+[00:10:18,320] steady incompressible Newtonian flu in
+[00:10:21,600] fully developed laminar flow between
+[00:10:24,000] parallel plates.
+[00:10:26,640] And then all of our inputs are in SI
+[00:10:29,760] units to
+[00:10:32,480] account for the calculation. So even
+[00:10:34,480] though the input is saying microns,
+[00:10:37,760] we're still adjusting to our SI meters.
+[00:10:41,680] Our gravity head was used with a fixed 1
+[00:10:45,040] cm ink column assumed and then the ink
+[00:10:50,079] is treated as near Newtonian or
+[00:10:52,480] Newtonian. And so um this holds for any
+[00:10:56,480] die based inks that this project will
+[00:10:59,120] encounter and we did not include
+[00:11:03,040] pigmented non-newtonian inks in this
+[00:11:06,079] project. And then finally, we were able
+[00:11:08,800] to train this model using a few
+[00:11:11,120] benchmark answers. And so these are all
+[00:11:13,040] of our benchmarks that we scaled all of
+[00:11:16,959] our um
+[00:11:19,440] planning and our model off of. And then
+[00:11:23,279] finally to create this AI project, we
+[00:11:27,040] prompted Muse initially and gave it a
+[00:11:30,800] few guidances. got our first script of
+[00:11:33,760] this um website and then we implemented
+[00:11:37,680] the same exact
+[00:11:40,399] um prompt into Claude had it give us
+[00:11:43,920] another um possible demo and then from
+[00:11:48,000] that we liked what Muse gave us better
+[00:11:51,519] but there were a few models from Claude
+[00:11:55,920] mostly those secondary models that were
+[00:11:58,720] um demonstrating the um velocity curve
+[00:12:02,720] through the feeding. And so we were able
+[00:12:05,920] to um give what Claude created back to
+[00:12:09,920] Muse and made [clears throat] this into
+[00:12:12,399] our final project. Thanks for watching
+[00:12:15,200] and I hope you enjoy testing it</pre>
 </section>
 
 <!-- ============ LEARNINGS ============ -->
@@ -543,8 +787,8 @@ Below is the transcript of our practice recording. Give a detailed critique: Is 
     <li><span class="box on">✓</span><span><strong>Public website with live demo and documentation</strong> — this page.</span></li>
     <li><span class="box on">✓</span><span><strong>AI process documented</strong> — models, prompts, planning iterations, and reasoning (above).</span></li>
     <li><span class="box on">✓</span><span><strong>Two-model comparison</strong> — critique log with accept/reject justifications, and Claude's second-model build documented in the AI process section.</span></li>
-    <li><span class="box"></span><span><strong>YouTube presentation video</strong> — record, upload, and link it in the Video section; paste practice transcript + AI critique into its comments.</span></li>
-    <li><span class="box"></span><span><strong>Verbatim auto-generated transcript</strong> — copy from YouTube into the Transcript section, unedited.</span></li>
+    <li><span class="box on">✓</span><span><strong>YouTube presentation video</strong> — “Calligraphy Pen - Fluid Mechanics AI Project Walkthrough” by Julia Whitman, embedded in the Video section above.</span></li>
+    <li><span class="box on">✓</span><span><strong>Verbatim auto-generated transcript</strong> — the full timestamped transcript of the walkthrough video, pasted unedited into the Transcript section above.</span></li>
     <li><span class="box on">✓</span><span><strong>Names and real contributions</strong> — Nora, Allison, Julia, and John, listed in the contributions table above; each member submits separately.</span></li>
   </ul>
 </section>
@@ -673,6 +917,34 @@ Below is the transcript of our practice recording. Give a detailed critique: Is 
   }
   $('copy-spec').addEventListener('click', function(){ copyText('spec-text','copied-spec'); });
   $('copy-crit').addEventListener('click', function(){ copyText('crit-text','copied-crit'); });
+  var ct = $('copy-transcript'); if(ct){ ct.addEventListener('click', function(){ copyText('transcript-text','copied-transcript'); }); }
+
+  // ===== Presentation video — click-to-play =====
+  // YouTube's player now refuses to configure itself (its "video player
+  // configuration error", error 153) when an embed loads automatically
+  // inside another framed page that sends it no Referer header — which is
+  // exactly how this page is previewed. So no YouTube iframe exists on page
+  // load at all: the facade above is plain HTML. On a real tap/click we
+  // build the iframe from the group's own copied embed code (same video,
+  // same ?si= share token, same allow list and referrerpolicy), pointed at
+  // the youtube-nocookie (privacy-enhanced) host, which accepts the
+  // referrerpolicy below instead of erroring.
+  var vp = $('video-play');
+  if(vp){
+    vp.addEventListener('click', function(){
+      var f = document.createElement('iframe');
+      f.width = '560'; f.height = '315';
+      f.src = 'https://www.youtube-nocookie.com/embed/tkOO3zx43S8?si=zhAj2IaE5uKhLWOC&autoplay=1&rel=0';
+      f.title = 'YouTube video player';
+      f.setAttribute('frameborder', '0');
+      f.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      f.allowFullscreen = true;
+      var box = $('video-embed');
+      box.innerHTML = '';
+      box.appendChild(f);
+    });
+  }
 
   // ===== Slit visualisations (side view + Washburn graph), from the second model's build =====
   var cvSide = $('cv-side'), cvXt = $('cv-xt');
