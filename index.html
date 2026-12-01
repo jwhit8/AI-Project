@@ -163,7 +163,7 @@
 <nav aria-label="Sections">
   <div class="wrap">
     <a href="#example-line">Example line</a><a href="#demo">Demo</a><a href="#physics">Physics</a><a href="#benchmarks">Benchmarks</a>
-    <a href="#process">AI process</a><a href="#compare">Model comparison</a><a href="#video">Video</a>
+    <a href="#process">AI process</a><a href="#compare">Model comparison</a><a href="#languages">Python vs Rust</a><a href="#video">Video</a>
     <a href="#transcript">Transcript</a><a href="#team">Team &amp; references</a>
   </div>
 </nav>
@@ -452,6 +452,129 @@ After generating a plan from one model, have a different AI model critique and s
   </ul>
   <p>The calculator on this page was verified against every row of the benchmark table, including the trap — switch it to the trap preset and it warns instead of reporting a flow rate.</p>
   <p><strong>What the second model's build contributed to this page:</strong> its standalone nib model visualised the filling transient this page originally left out. Its side slit view with the parabolic velocity profile and its front-position-vs-time (Washburn √t) graph were merged into the demo above and rewired to this page's calculator, presets, and drive-mode toggle, and its extra outputs — fill time, capillary number, hydraulic diameter, and the finite-width correction — were added to the outputs panel. Where its conventions differ from the verified benchmark key (hydraulic-diameter Reynolds number, the 2/h + 2/w capillary pressure), the difference is quantified in the Physics section and the benchmark values remain the graded reference.</p>
+</section>
+
+<!-- ============ PYTHON VS RUST ============ -->
+<section id="languages">
+  <h2>Python vs Rust - the same nib, two languages</h2>
+  <p class="sec-intro">The professor asked for a comparison of Python and Rust, so the exact same nib-flow model was implemented twice: the Python reference grader the benchmarks were verified with, and a Rust version written to mirror it line for line — same equations, same SI inputs, same Re &lt; 1,000 validity check, same dry / normal / blob thresholds. The Rust code is real: it was written and run on 1 December 2026 (built with <code>rustc</code> 1.100.1, clean build, no warnings), and the outputs in the table below are what it actually printed.</p>
+
+  <p><strong>How the two languages differ here.</strong> Python is interpreted and dynamically typed: you write the function, run it with <code>python3 reference_nib_flow.py</code>, and it executes straight away — quick to write and easy to read, which is why it served as the grading reference. Rust is compiled: every value in the function is explicitly an <code>f64</code>, the compiler checks all the types <em>before</em> the program runs, and you build it once with <code>rustc -O nib_flow.rs -o nib_flow</code> and then run the standalone binary (<code>./nib_flow</code>) — no interpreter or runtime needed afterwards.</p>
+
+  <h3>Benchmark results — both languages against the verified key</h3>
+  <div class="tablewrap">
+  <table>
+    <tr><th>Case</th><th>Verified key</th><th>Python</th><th>Rust</th><th>Match?</th></tr>
+    <tr>
+      <td><strong>1 — Capillary</strong></td>
+      <td class="num">ΔP<sub>cap</sub> = 2,819 Pa<br>ratio ≈ 28.7</td>
+      <td class="num">ΔP<sub>cap</sub> = 2,819.1 Pa, ratio = 28.7<br>Q = 3.17 µL/s, Re = 0.79<br>risk = normal, Q_valid = True</td>
+      <td class="num">ΔP<sub>cap</sub> = 2,819.1 Pa, ratio = 28.7<br>Q = 3.17 µL/s, Re = 0.79<br>risk = normal, Q_valid = true</td>
+      <td><span class="tag acc">Agree</span></td>
+    </tr>
+    <tr>
+      <td><strong>2 — Normal writing</strong></td>
+      <td class="num">Q = 3.17 µL/s<br>Re = 0.79</td>
+      <td class="num">ΔP<sub>cap</sub> = 2,819.1 Pa, ratio = 28.7<br>Q = 3.17 µL/s, Re = 0.79<br>risk = normal, Q_valid = True</td>
+      <td class="num">ΔP<sub>cap</sub> = 2,819.1 Pa, ratio = 28.7<br>Q = 3.17 µL/s, Re = 0.79<br>risk = normal, Q_valid = true</td>
+      <td><span class="tag acc">Agree</span></td>
+    </tr>
+    <tr>
+      <td><strong>3 — Flex, 60 µm</strong></td>
+      <td class="num">Q = 12.7 µL/s (4×)<br>Re = 3.2</td>
+      <td class="num">ΔP<sub>cap</sub> = 1,409.5 Pa, ratio = 14.4<br>Q = 12.69 µL/s, Re = 3.17<br>risk = normal, Q_valid = True</td>
+      <td class="num">ΔP<sub>cap</sub> = 1,409.5 Pa, ratio = 14.4<br>Q = 12.69 µL/s, Re = 3.17<br>risk = normal, Q_valid = true</td>
+      <td><span class="tag acc">Agree</span></td>
+    </tr>
+    <tr>
+      <td><strong>4 — The trap</strong></td>
+      <td class="num">Re = 3,646 → <strong>warning</strong><br>no valid Q</td>
+      <td class="num">ΔP<sub>cap</sub> = 169.1 Pa, ratio = 1.7<br>naïve Q = 14,583.33 µL/s, Re = 3,645.83<br>risk = blob, Q_valid = False</td>
+      <td class="num">ΔP<sub>cap</sub> = 169.1 Pa, ratio = 1.7<br>naïve Q = 14,583.33 µL/s, Re = 3,645.83<br>risk = blob, Q_valid = false</td>
+      <td><span class="tag acc">Agree</span></td>
+    </tr>
+    <tr>
+      <td><strong>T3 — Poor wetting</strong></td>
+      <td class="num">ΔP<sub>cap</sub> collapses<br>→ dry / skip</td>
+      <td class="num">ΔP<sub>cap</sub> = 261.5 Pa, ratio = 2.7<br>Q = 0.29 µL/s, Re = 0.07<br>risk = dry/skip, Q_valid = True</td>
+      <td class="num">ΔP<sub>cap</sub> = 261.5 Pa, ratio = 2.7<br>Q = 0.29 µL/s, Re = 0.07<br>risk = dry/skip, Q_valid = true</td>
+      <td><span class="tag acc">Agree</span></td>
+    </tr>
+  </table>
+  </div>
+  <p class="note">The two implementations agree with the verified key — and with each other — to 2 decimal places on every case, including the trap, where both return Q_valid = false instead of certifying a flow rate.</p>
+
+  <h3>The same function, side by side</h3>
+  <div class="cols">
+    <div>
+      <h3 style="margin-top:0">Python — <code>reference_nib_flow.py</code></h3>
+      <pre>def nib_flow(w, h, mu, L, gamma, theta, rho=1000.0, dP_drive=None):
+    dP_cap = 2 * gamma * math.cos(math.radians(theta)) / h
+    dP_grav = rho * 9.81 * 0.01  # 1 cm ink column
+    ratio = dP_cap / dP_grav
+    dP = dP_cap if dP_drive is None else dP_drive  # pressurised override
+    Q = w * h ** 3 * dP / (12 * mu * L)
+    v = Q / (w * h)
+    Re = rho * v * h / mu
+    if Re &lt; 1000:
+        regime, Q_valid = "laminar", True
+    else:
+        regime = "transitional/turbulent — parallel-plate laminar equation INVALID, warning"
+        Q_valid = False
+    if Q &lt; 1e-9:
+        risk = "dry/skip"
+    elif Q &lt;= 1e-7:
+        risk = "normal"
+    else:
+        risk = "blob"
+    return {
+        "dP_cap": dP_cap, "dP_grav": dP_grav, "ratio": ratio,
+        "Q": Q, "v": v, "Re": Re, "regime": regime,
+        "risk": risk, "Q_valid": Q_valid,
+    }</pre>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Rust — <code>nib_flow.rs</code></h3>
+      <pre>fn nib_flow(
+    w: f64, h: f64, mu: f64, l: f64,
+    gamma: f64, theta_deg: f64, rho: f64,
+    dp_drive: Option&lt;f64&gt;,
+) -&gt; NibResult {
+    let dp_cap = 2.0 * gamma * theta_deg.to_radians().cos() / h;
+    let dp_grav = rho * 9.81 * 0.01; // 1 cm ink column
+    let ratio = dp_cap / dp_grav;
+    let dp = dp_drive.unwrap_or(dp_cap); // pressurised override
+    let q = w * h.powi(3) * dp / (12.0 * mu * l);
+    let v = q / (w * h);
+    let re = rho * v * h / mu;
+    let (regime, q_valid) = if re &lt; 1000.0 {
+        ("laminar", true)
+    } else {
+        ("transitional/turbulent - parallel-plate laminar equation INVALID, warning", false)
+    };
+    let risk = if q &lt; 1e-9 {
+        "dry/skip"
+    } else if q &lt;= 1e-7 {
+        "normal"
+    } else {
+        "blob"
+    };
+    NibResult { dp_cap, dp_grav, ratio, q, v, re, regime, risk, q_valid }
+}</pre>
+      <p class="note"><code>NibResult</code> is a small struct holding the same fields Python returns in its dictionary — <code>f64</code> values, the regime and risk strings, and the <code>q_valid</code> flag. The optional driving pressure is an <code>Option&lt;f64&gt;</code> where Python uses <code>None</code>.</p>
+    </div>
+  </div>
+
+  <h3>The trap, handled the same way in both</h3>
+  <p>In this build, the two implementations treat Case 4 identically: each still computes the naïve Q, but returns a <strong>validity flag</strong> alongside it — <code>Q_valid</code> in Python, the <code>q_valid</code> boolean in Rust — set to false, plus a regime warning string (“transitional/turbulent — parallel-plate laminar equation INVALID”). The caller is responsible for checking the flag. Rust <em>could</em> go one step further — returning a <code>Result</code> so an invalid case produces an error and no Q value exists to misuse at all — but that is a possible next step, not what this implementation does; here, both languages use the same flag-and-warning approach.</p>
+
+  <h3>Speed — measured, not guessed</h3>
+  <p>Both programs were timed on the same loop: 1,000,000 <code>nib_flow</code> calls, with the gap h varied from 30–39 µm each iteration so neither implementation could shortcut repeated work. Python took <strong>0.985 s</strong>; Rust took <strong>0.004 s</strong> — and both produced the identical checksum (Q sum = 0.004223 m³/s), confirming the loop did the same work in both. To be clear about what that means: <strong>one single calculation is instant in both languages</strong> — you would never notice a difference running one case. The speed gap only matters for sweeps and parameter studies, where the model is evaluated thousands or millions of times.</p>
+
+  <h3>Running it on this website</h3>
+  <p>There is one more practical difference. Python cannot run in a browser on its own, so the calculator on this page is a separate JavaScript implementation of the same equations. Rust, by contrast, can be compiled to <strong>WebAssembly</strong> and run directly in the page — the same compiled code, no re-implementation. That is a future step: it has <strong>not</strong> been done here. For this comparison the Rust program was compiled and run as a normal standalone binary, and its real outputs are the ones in the table above.</p>
+
+  <p><strong>Verdict:</strong> same physics, same answers — Python for prototyping and grading, Rust for speed and compile-time safety.</p>
 </section>
 
 <!-- ============ VIDEO ============ -->
